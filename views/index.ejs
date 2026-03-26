@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="globe">🌍</span>
+        <span class="logo-text">World<em>Explorer</em></span>
+      </a>
+      <p class="tagline">Discover every nation on earth</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">
+        Explore<br /><span class="accent">Every</span> Country
+      </h1>
+      <p class="hero-sub">Search for a country to discover its capital, population, region, and flag.</p>
+
+      <form class="search-form" action="/search" method="GET">
+        <div class="search-bar">
+          <input
+            type="text"
+            name="q"
+            value="<%= query %>"
+            placeholder="e.g. Japan, Brazil, France..."
+            autocomplete="off"
+            autofocus
+          />
+          <button type="submit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+        </div>
+      </form>
+
+      <% if (error) { %>
+        <div class="error-msg">
+          <span>⚠</span> <%= error %>
+        </div>
+      <% } %>
+    </section>
+
+    <% if (countries && countries.length > 0) { %>
+      <section class="results">
+        <p class="results-count">
+          <strong><%= countries.length %></strong> result<%= countries.length !== 1 ? 's' : '' %> for "<%= query %>"
+        </p>
+        <div class="cards-grid">
+          <% countries.forEach((country, i) => { %>
+            <article class="card" style="animation-delay: <%= i * 60 %>ms">
+              <a href="/country/<%= encodeURIComponent(country.name) %>" class="card-link">
+                <div class="card-flag">
+                  <% if (country.flag) { %>
+                    <img src="<%= country.flag %>" alt="<%= country.flagAlt %>" loading="lazy" />
+                  <% } else { %>
+                    <div class="flag-placeholder">🏳️</div>
+                  <% } %>
+                </div>
+                <div class="card-body">
+                  <h2 class="card-name"><%= country.name %></h2>
+                  <p class="card-official"><%= country.officialName %></p>
+                  <ul class="card-stats">
+                    <li>
+                      <span class="stat-icon">🏛</span>
+                      <span class="stat-label">Capital</span>
+                      <span class="stat-value"><%= country.capital %></span>
+                    </li>
+                    <li>
+                      <span class="stat-icon">👥</span>
+                      <span class="stat-label">Population</span>
+                      <span class="stat-value"><%= country.population.toLocaleString() %></span>
+                    </li>
+                    <li>
+                      <span class="stat-icon">🌐</span>
+                      <span class="stat-label">Region</span>
+                      <span class="stat-value"><%= country.region %></span>
+                    </li>
+                    <li>
+                      <span class="stat-icon">🗺</span>
+                      <span class="stat-label">Subregion</span>
+                      <span class="stat-value"><%= country.subregion %></span>
+                    </li>
+                  </ul>
+                  <span class="card-cta">View details →</span>
+                </div>
+              </a>
+            </article>
+          <% }) %>
+        </div>
+      </section>
+    <% } else if (!error && !countries) { %>
+      <section class="suggestions">
+        <p class="suggest-label">Popular searches</p>
+        <div class="suggest-pills">
+          <% ['Japan', 'Brazil', 'Germany', 'Egypt', 'Canada', 'India', 'Australia', 'Mexico'].forEach(s => { %>
+            <a href="/search?q=<%= s %>" class="pill"><%= s %></a>
+          <% }) %>
+        </div>
+        <div class="world-art">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"></div>
+          <span class="world-emoji">🌏</span>
+        </div>
+      </section>
+    <% } %>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://restcountries.com" target="_blank">REST Countries API</a> · Built with Express.js &amp; Axios</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

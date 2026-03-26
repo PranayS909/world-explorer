@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= country.name %> · World Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <span class="globe">🌍</span>
+        <span class="logo-text">World<em>Explorer</em></span>
+      </a>
+      <a href="javascript:history.back()" class="back-btn">← Back</a>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="detail-hero">
+      <% if (country.flag) { %>
+        <div class="detail-flag-wrap">
+          <img src="<%= country.flag %>" alt="<%= country.flagAlt %>" class="detail-flag" width="50%"/>
+        </div>
+      <% } %>
+      <div class="detail-title-block">
+        <h1 class="detail-name"><%= country.name %></h1>
+        <p class="detail-official"><%= country.officialName %></p>
+        <div class="detail-badges">
+          <% if (country.independent) { %><span class="badge green">Independent</span><% } %>
+          <% if (country.unMember) { %><span class="badge blue">UN Member</span><% } %>
+          <span class="badge neutral"><%= country.continents %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-card primary-card">
+        <h3 class="section-label">Key Facts</h3>
+        <dl class="fact-list">
+          <div class="fact-row">
+            <dt><span>🏛</span> Capital</dt>
+            <dd><%= country.capital %></dd>
+          </div>
+          <div class="fact-row">
+            <dt><span>👥</span> Population</dt>
+            <dd><%= country.population.toLocaleString() %></dd>
+          </div>
+          <div class="fact-row">
+            <dt><span>🌐</span> Region</dt>
+            <dd><%= country.region %></dd>
+          </div>
+          <div class="fact-row">
+            <dt><span>🗺</span> Subregion</dt>
+            <dd><%= country.subregion %></dd>
+          </div>
+          <% if (country.area) { %>
+          <div class="fact-row">
+            <dt><span>📐</span> Area</dt>
+            <dd><%= country.area.toLocaleString() %> km²</dd>
+          </div>
+          <% } %>
+        </dl>
+      </div>
+
+      <div class="detail-card">
+        <h3 class="section-label">Culture & Economy</h3>
+        <dl class="fact-list">
+          <div class="fact-row">
+            <dt><span>🗣</span> Languages</dt>
+            <dd><%= country.languages %></dd>
+          </div>
+          <div class="fact-row">
+            <dt><span>💱</span> Currencies</dt>
+            <dd><%= country.currencies %></dd>
+          </div>
+          <div class="fact-row">
+            <dt><span>🕐</span> Timezones</dt>
+            <dd class="small"><%= country.timezones %></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="detail-actions">
+      <a href="/" class="btn-outline">🔍 New Search</a>
+      <a href="https://en.wikipedia.org/wiki/<%= encodeURIComponent(country.name) %>" target="_blank" class="btn-solid">Read on Wikipedia ↗</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data from <a href="https://restcountries.com" target="_blank">REST Countries API</a> · Built with Express.js &amp; Axios</p>
+  </footer>
+</body>
+</html>
